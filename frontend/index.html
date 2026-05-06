@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steganography | Hide Messages in Images</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Stegano<span>Vault</span></h1>
+            <p>Securely hide and extract text within images</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="encode">Encode Message</button>
+            <button class="tab-btn" data-tab="decode">Decode Message</button>
+        </div>
+
+        <!-- Encode Section -->
+        <div id="encode" class="tab-content active">
+            <div class="card">
+                <h2>Encode Text into Image</h2>
+                <form id="encodeForm">
+                    <div class="form-group">
+                        <label for="encodeImage">Upload Cover Image (PNG/JPG)</label>
+                        <div class="file-drop-area">
+                            <span class="file-msg">Drag & Drop or Click to browse</span>
+                            <input class="file-input" type="file" id="encodeImage" accept="image/png, image/jpeg" required>
+                        </div>
+                        <img id="encodePreview" class="preview-img" style="display:none;" alt="Preview">
+                    </div>
+                    <div class="form-group">
+                        <label for="secretMessage">Secret Message</label>
+                        <textarea id="secretMessage" rows="4" placeholder="Enter the text you want to hide..." required></textarea>
+                    </div>
+                    <button type="submit" class="primary-btn" id="encodeBtn">
+                        <span class="btn-text">Encode & Download</span>
+                        <div class="loader" style="display: none;"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Decode Section -->
+        <div id="decode" class="tab-content">
+            <div class="card">
+                <h2>Extract Text from Image</h2>
+                <form id="decodeForm">
+                    <div class="form-group">
+                        <label for="decodeImage">Upload Encoded Image (PNG)</label>
+                        <div class="file-drop-area">
+                            <span class="file-msg">Drag & Drop or Click to browse</span>
+                            <input class="file-input" type="file" id="decodeImage" accept="image/png" required>
+                        </div>
+                        <img id="decodePreview" class="preview-img" style="display:none;" alt="Preview">
+                    </div>
+                    <button type="submit" class="primary-btn" id="decodeBtn">
+                        <span class="btn-text">Extract Message</span>
+                        <div class="loader" style="display: none;"></div>
+                    </button>
+                </form>
+                
+                <div class="result-box" id="resultBox" style="display: none;">
+                    <h3>Decoded Message:</h3>
+                    <p id="decodedText"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
